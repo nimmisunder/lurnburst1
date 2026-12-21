@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', $interviewer->name.' — LurnBurst')
+@section('content')
+<section class="detail-wrap"><a class="text-link" href="{{ route('home') }}">← Back to interviews</a><article class="detail-card"><div class="avatar avatar-xl">{{ collect(explode(' ', $interviewer->name))->map(fn($part)=>mb_substr($part,0,1))->take(2)->implode('') }}</div><span class="available"><i></i> Available for practice</span><h1>{{ $interviewer->name }}</h1><h2>{{ $interviewer->designation }}</h2><p>{{ $interviewer->company }} · {{ $interviewer->experience_years }} years experience · {{ $interviewer->location }}</p><p class="bio">{{ $interviewer->bio }}</p><div class="tags">@foreach($interviewer->technologies as $technology)<span>{{ $technology->name }}</span>@endforeach</div><div class="detail-price"><div><b>₹{{ $interviewer->hourly_rate }}</b><small>Indicative price per session</small></div><a class="btn" href="mailto:hello@lurnburst.com?subject={{ rawurlencode('Interview enquiry: '.$interviewer->name) }}">Enquire about a session</a></div><p class="muted">Booking and payment are not enabled in this starter yet.</p></article></section>
+@endsection
